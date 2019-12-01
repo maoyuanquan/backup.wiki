@@ -1,4 +1,4 @@
-part 1:
+# part 1:
 经常用到ffmpeg 做一些视频数据的处理转换等，用来做测试，今天总结了一下，参考了网上部分朋友的经验，一起在这里汇总了一下，有需要的朋友可以收藏测试一下，有问题欢迎在下面回帖交流，谢谢;by ternence.hsu)
 
 1、ffmpeg使用语法
@@ -18,184 +18,104 @@ part 1:
 
 2、视频转换
  
- 
 H264视频转ts视频流
-
-ffmpeg -i test.h264 -vcodec copy -f mpegts test.ts
-
-
+`ffmpeg -i test.h264 -vcodec copy -f mpegts test.ts`
 
 H264视频转mp4
-
-ffmpeg -i test.h264 -vcodec copy -f mp4 test.mp4
-
-
+`ffmpeg -i test.h264 -vcodec copy -f mp4 test.mp4`
 
 ts视频转mp4
+`ffmpeg -i test.ts -acodec copy -vcodec copy -f mp4 test.mp4`
 
-ffmpeg -i test.ts -acodec copy -vcodec copy -f mp4 test.mp4
 mp4视频转flv
-ffmpeg -i test.mp4 -acodec copy -vcodec copy -f flv test.flv 
-
+`ffmpeg -i test.mp4 -acodec copy -vcodec copy -f flv test.flv`
 
 转换文件为3GP格式 
-
-ffmpeg -y -i test.mpeg -bitexact -vcodec h263 -b 128 -r 15 -s 176x144 -acodec aac -ac 2 -ar 22500 -ab 24 -f 3gp test.3gp
-
-
+`ffmpeg -y -i test.mpeg -bitexact -vcodec h263 -b 128 -r 15 -s 176x144 -acodec aac -ac 2 -ar 22500 -ab 24 -f 3gp test.3gp`
 
 转换文件为3GP格式 v2
-
-ffmpeg -y -i test.wmv -ac 1 -acodec libamr_nb -ar 8000 -ab 12200 -s 176x144 -b 128 -r 15 test.3gp
-
-
+`ffmpeg -y -i test.wmv -ac 1 -acodec libamr_nb -ar 8000 -ab 12200 -s 176x144 -b 128 -r 15 test.3gp`
 
 使用 ffmpeg 编码得到高质量的视频
-
-ffmpeg.exe -i "D:\Video\Fearless\Fearless.avi" -target film-dvd -s 720x352 -padtop 64 -padbottom 64 -maxrate 7350000 -b 3700000 -sc_threshold 1000000000 -trellis -cgop -g 12 -bf 2 -qblur 0.3 -qcomp 0.7 -me full -dc 10 -mbd 2 -aspect 16:9 -pass 2 -passlogfile "D:\Video\ffmpegencode" -an -f mpeg2video "D:\Fearless.m2v"
-
-
+`ffmpeg.exe -i "D:\Video\Fearless\Fearless.avi" -target film-dvd -s 720x352 -padtop 64 -padbottom 64 -maxrate 7350000 -b 3700000 -sc_threshold 1000000000 -trellis -cgop -g 12 -bf 2 -qblur 0.3 -qcomp 0.7 -me full -dc 10 -mbd 2 -aspect 16:9 -pass 2 -passlogfile "D:\Video\ffmpegencode" -an -f mpeg2video "D:\Fearless.m2v"`
 
 转换指定格式文件到FLV格式
-
-ffmpeg.exe -i test.mp3 -ab 56 -ar 22050 -b 500 -r 15 -s 320x240 f:\test.flv 
-ffmpeg.exe -i test.wmv -ab 56 -ar 22050 -b 500 -r 15 -s 320x240 f:\test.flv
-
-
+`ffmpeg.exe -i test.mp3 -ab 56 -ar 22050 -b 500 -r 15 -s 320x240 f:\test.flv`
+`ffmpeg.exe -i test.wmv -ab 56 -ar 22050 -b 500 -r 15 -s 320x240 f:\test.flv`
 
 转码解密的VOB
-
-ffmpeg -i snatch_1.vob -f avi -vcodec mpeg4 -b 800 -g 300 -bf 2 -acodec mp3 -ab 128 snatch.avi
-
+`ffmpeg -i snatch_1.vob -f avi -vcodec mpeg4 -b 800 -g 300 -bf 2 -acodec mp3 -ab 128 snatch.avi`
 （上面的命令行将vob的文件转化成avi文件，mpeg4的视频和mp3的音频。注意命令中使用了B帧，所以mpeg4流是divx5兼容的。GOP大小是300意味着29.97帧频下每10秒就有INTRA帧。该映射在音频语言的DVD转码时候尤其有用，同时编码到几种格式并且在输入流和输出流之间建立映射）
 
-
 转换文件为3GP格式
-
-ffmpeg -i test.avi -y -b 20 -s sqcif -r 10 -acodec amr_wb -ab 23.85 -ac 1 -ar 16000 test.3gp
-
+`ffmpeg -i test.avi -y -b 20 -s sqcif -r 10 -acodec amr_wb -ab 23.85 -ac 1 -ar 16000 test.3gp`
 （如果要转换为3GP格式，则ffmpeg在编译时必须加上–enable-amr_nb –enable-amr_wb，详细内容可参考：转换视频为3GPP格式）
 
-
 转换文件为MP4格式（支持iPhone/iTouch）
-
-ffmpeg  -y  -i input.wmv  -f mp4 -async 1-s 480x320  -acodec libfaac -vcodec libxvid  -qscale 7 -dts_delta_threshold 1 output.mp4
-ffmpeg  -y  -i source_video.avi input -acodec libfaac -ab 128000 -vcodec mpeg4 -b 1200000 -mbd 2 -flags +4mv+trell -aic 2 -cmp 2 -subcmp 2 -s 320x180 -title X final_video.mp4
-
-
+`ffmpeg  -y  -i input.wmv  -f mp4 -async 1-s 480x320  -acodec libfaac -vcodec libxvid  -qscale 7 -dts_delta_threshold 1 output.mp4`
+`ffmpeg  -y  -i source_video.avi input -acodec libfaac -ab 128000 -vcodec mpeg4 -b 1200000 -mbd 2 -flags +4mv+trell -aic 2 -cmp 2 -subcmp 2 -s 320x180 -title X final_video.mp4`
 
 将一段音频与一段视频混合
-
-ffmpeg -i son.wav -i video_origine.avi video_finale.mpg
-
-
+`ffmpeg -i son.wav -i video_origine.avi video_finale.mpg`
 
 将一段视频转换为DVD格式
-
-ffmpeg -i source_video.avi -target pal-dvd -ps 2000000000 -aspect 16:9 finale_video.mpeg
-
+`ffmpeg -i source_video.avi -target pal-dvd -ps 2000000000 -aspect 16:9 finale_video.mpeg`
 （target pal-dvd : Output format ps 2000000000 maximum size for the output file, in bits (here, 2 Gb) aspect 16:9 : Widescreen）
 
-
 转换一段视频为DivX格式
-
-ffmpeg -i video_origine.avi -s 320x240 -vcodec msmpeg4v2 video_finale.avi
-
-
+`ffmpeg -i video_origine.avi -s 320x240 -vcodec msmpeg4v2 video_finale.avi`
 
 Turn X images to a video sequence
-
-ffmpeg -f image2 -i image%d.jpg video.mpg
-
+`ffmpeg -f image2 -i image%d.jpg video.mpg`
 （This command will transform all the images from the current directory (named image1.jpg, image2.jpg, etc...) to a video file named video.mpg.）
 
-
 Turn a video to X images
-
-ffmpeg -i video.mpg image%d.jpg
-
+`ffmpeg -i video.mpg image%d.jpg`
 （This command will generate the files named image1.jpg, image2.jpg, ... ；The following image formats are also availables : PGM, PPM, PAM, PGMYUV, JPEG, GIF, PNG, TIFF, SGI.）
 
-
 使用ffmpeg录像屏幕(仅限Linux平台)
-
-ffmpeg -vcodec mpeg4 -b 1000 -r 10 -g 300 -vd x11:0,0 -s 1024x768 ~/test.avi
+`ffmpeg -vcodec mpeg4 -b 1000 -r 10 -g 300 -vd x11:0,0 -s 1024x768 ~/test.avi`
 
 （-vd x11:0,0 指录制所使用的偏移为 x=0 和 y=0，-s 1024×768 指录制视频的大小为 1024×768。录制的视频文件为 test.avi，将保存到用户主目录中；如果你只想录制一个应用程序窗口或者桌面上的一个固定区域，那么可以指定偏移位置和区域大小。使用xwininfo -frame命令可以完成查找上述参数。）
 
-
 重新调整视频尺寸大小(仅限Linux平台)
-
-ffmpeg -vcodec mpeg4 -b 1000 -r 10 -g 300 -i ~/test.avi -s 800×600 ~/test-800-600.avi
-
-
+`ffmpeg -vcodec mpeg4 -b 1000 -r 10 -g 300 -i ~/test.avi -s 800×600 ~/test-800-600.avi`
 
 把摄像头的实时视频录制下来，存储为文件(仅限Linux平台)
-
-ffmpeg  -f video4linux -s 320*240 -r 10 -i /dev/video0 test.asf
-
-
+`ffmpeg  -f video4linux -s 320*240 -r 10 -i /dev/video0 test.asf`
 
 使用ffmpeg压制H.264视频
-
-ffmpeg -threads 4 -i INPUT -r 29.97 -vcodec libx264 -s 480x272 -flags +loop -cmp chroma -deblockalpha 0 -deblockbeta 0 -crf 24 -bt 256k -refs 1 -coder 0 -me umh -me_range 16 -subq 5 -partitions parti4x4+parti8x8+partp8x8 -g 250 -keyint_min 25 -level 30 -qmin 10 -qmax 51 -trellis 2 -sc_threshold 40 -i_qfactor 0.71 -acodec libfaac -ab 128k -ar 48000 -ac 2 OUTPUT
-
+`ffmpeg -threads 4 -i INPUT -r 29.97 -vcodec libx264 -s 480x272 -flags +loop -cmp chroma -deblockalpha 0 -deblockbeta 0 -crf 24 -bt 256k -refs 1 -coder 0 -me umh -me_range 16 -subq 5 -partitions parti4x4+parti8x8+partp8x8 -g 250 -keyint_min 25 -level 30 -qmin 10 -qmax 51 -trellis 2 -sc_threshold 40 -i_qfactor 0.71 -acodec libfaac -ab 128k -ar 48000 -ac 2 OUTPUT`
 （使用该指令可以压缩出比较清晰，而且文件转小的H.264视频文件）
 
 3、网络推送
- 
- 
 udp视频流的推送
-ffmpeg -re  -i 1.ts  -c copy -f mpegts   udp://192.168.0.106:1234
- 
+`ffmpeg -re  -i 1.ts  -c copy -f mpegts   udp://192.168.0.106:1234`
 
 4、视频拼接
- 
- 
 裸码流的拼接，先拼接裸码流，再做容器的封装
-ffmpeg -i "concat:test1.h264|test2.h264" -vcodec copy -f h264 out12.h264
+`ffmpeg -i "concat:test1.h264|test2.h264" -vcodec copy -f h264 out12.h264`
  
-
 5、图像相关
- 
- 
 截取一张352x240尺寸大小的，格式为jpg的图片 
-
-ffmpeg -i test.asf -y -f image2 -t 0.001 -s 352x240 a.jpg
-
-
+`ffmpeg -i test.asf -y -f image2 -t 0.001 -s 352x240 a.jpg`
 
 把视频的前30帧转换成一个Animated Gif 
-
-ffmpeg -i test.asf -vframes 30 -y -f gif a.gif
-
-
+`ffmpeg -i test.asf -vframes 30 -y -f gif a.gif`
 
 截取指定时间的缩微图,-ss后跟的时间单位为秒 
-
-ffmpeg -i test.avi -y -f image2 -ss 8 -t 0.001 -s 350x240 test.jpg
+`ffmpeg -i test.avi -y -f image2 -ss 8 -t 0.001 -s 350x240 test.jpg`
  
-
 6、音频处理
- 
- 
- 
- 
- 
- 
 转换wav到mp2格式
-
 ffmpeg -i /tmp/a.wav -ab 64 /tmp/a.mp2 -ab 128 /tmp/b.mp2 -map 0:0 -map 0:0
-
 （上面的命令行转换一个64Kbits 的a.wav到128kbits的a.mp2 ‘-map file:index’在输出流的顺序上定义了哪一路输入流是用于每一个输出流的。）
  
- 
- 
 7、切割ts分片
-ffmpeg -i input.mp4 -c:v libx264 -c:a aac -strict -2 -f hls -hls_list_size 6 -hls_time 5 output1.m3u8
+`ffmpeg -i input.mp4 -c:v libx264 -c:a aac -strict -2 -f hls -hls_list_size 6 -hls_time 5 output1.m3u8`
  
 ============================================================================
-part 2:
+# part 2:
  
  
 一、ffmpeg命令详解
@@ -511,13 +431,9 @@ ffmpeg -y -i test.mpeg -ac 1 -acodec amr_nb -ar 8000 -s 176x144 -b 128 -r 15 tes
 -f psp（输出psp专用格式）
 -muxvb 768（好像是给PSP机器识别的码率，一般选择384、512和768，我改成1500，PSP就说文件损坏了）
 "1.***"（输出文件名，也可以加路径改文件名）
-
 P.S. 版主机器强劲的话，可以多开几个批处理文件，让它们并行处理。 E:\ffmpeg.exe -i I:\1.wmv -b 360 -r 25 -s 320x240 -hq -deinterlace -ab 56 -ar 22050 -ac
 ============================================================================
-part 3:
- 
- 
- 
+# part 3:
 在cmd中先将目录切换到ffmpeg.exe对应的文件目录： cd D:\study\ffmpeg\ffmpeg-20160910-09317e3-win64-static\bin
 注意：-命令名；前面要加ffmpeg。eg: 查看版本信息：ffmpeg -version
 1. ffmpeg 是什么？
@@ -945,25 +861,11 @@ input_file_id[:stream_specifier][,sync_file_id[:stream_specifier]] | [linklabel]
 		    
 		  5) 输出 mp3 原始 PCM 数据 
 		  ffmpeg -i test.mp3 -f s16le test.pcm 
-) 输出 YUV420P 原始数据
-ffmpeg -i test.mp4 test.yuv
-
-2) 从视频前10s中提取图像，1s提取一帧
-ffmpeg -i test.mp4 -t 10 -r 1 -f image2 pic-%03d.jpeg
-
-3) 从视频中提取音频
-ffmpeg -i test.mp4 -vn music.mp2
-
-4) 转换 wav 格式，同时改变其采样率
-ffmpeg -i test.wav -ar 32K test.mp2
-
-5) 输出 mp3 原始 PCM 数据
 ffmpeg -i test.mp3 -f s16le test.pcm
 		  <span style="color:#0000ff"> 
 		  </span> 
 ================================================================================================
-part 4:
- 
+# part 4:
 使用网络上的各种转码软件，比如爱剪辑，简直崩溃了！比如，它竟然强行把你要编辑的视频的前面，插入了他的广告！很不爽，决定用ffmpeg。 ffmpeg做IT media的都知道，很强大，只不多对windows用户比较麻烦，用命令行不方便。好吧，只能说，这篇文章估计只有小众朋友看的。呜呜
 废话不说，直接贴出来吧。 贴出来之前，先mark一下 ffmpeg的使用方式： ffmpeg [options] [[infile options] -i infile]... {[outfile options] outfile}...
 常用参数说明： 主要参数： -i 设定输入流 -f 设定输出格式 -ss 开始时间 视频参数： -b 设定视频流量，默认为200Kbit/s -r 设定帧速率，默认为25 -s 设定画面的宽与高 -aspect 设定画面的比例 -vn 不处理视频 -vcodec 设定视频编解码器，未设定时则使用与输入流相同的编解码器 音频参数： -ar 设定采样率 -ac 设定声音的Channel数 -acodec 设定声音编解码器，未设定时则使用与输入流相同的编解码器 -an 不处理音频
@@ -1076,18 +978,13 @@ level有13级，如下所示：
 ffmpeg -i input.mp4 -c:v libx265 -x265-params "profile=high:level=3.0" output.mp4
  
 ===================================================================================
-part 5:
- 
- 
- 
+# part 5: 
 转flv
 ffmpeg -i F:\01.wmv -ab 56 -ar 22050 -b 500 -r 15 -s 320x240 f:\test.flv 
 简单的转换：
 ffmpeg -i IpCam.ts IpCam.flv
 注意：bitrate否则转换后图像模糊：20M 合适
 ffmpeg -i IpCam.ts -b 20000000  IpCam.flv
- 
- 
 ffmpeg 推rtmp 流
 ffmpeg -re -i ~/2012.flv -f flv rtmp://192.168.1.102/myapp/test1
 ffmpeg -re -i RealStream.fifo -f flv -b 20000000 rtmp://localhost/myapp/test1
@@ -1095,24 +992,17 @@ ffmpeg -re -i RealStream.fifo -f flv -b 20000000 rtmp://localhost/myapp/test1
 信息查询
 ffmpeg -formats
 查看所有支持的容器格式
-
 ffmpeg -codecs
 查看所有编解码器
-
 ffmpeg -filters
 查看所有可用的filter
-
 ffmpeg -pix_fmts
 查看所有支持的图片格式
-
-
 ffmpeg -sample_fmts
 查看所有支持的像素格式
-
 ffprobe -i money.mp4
 查看媒体信息
 
- 
 格式转换
 ffmpeg -i money.mp4 -c:v mpeg2video -b:v 500k -c:a libmp3lame -f mpegts money.ts
 ffmpeg -i money.mp4 -c:v libx264 -minrate:v 500k -maxrate:v 500k -bufsize:v 125k -c:a libmp3lame -f mpegts money.ts
@@ -1126,7 +1016,6 @@ ffmpeg -i money.mp4 -c:v libx264 -x264opts bitrate=500:vbv-maxrate=500:vbv-bufsi
  
 -x264opts bitrate=500:vbv-maxrate=500:vbv-bufsize=166:nal_hrd=cbr  设置CBR（好用）
  
- 
 选择其中第一个视频流输出，设置码率
 ffmpeg -i money.mp4 -map 0:v:0 -c:v libx264 -b:v 500k money_500k.mp4
 ffmpeg -i money.mp4 -map 0:v:0 -c:v libx264 -b:v 300k money_300k.mp4
@@ -1138,9 +1027,7 @@ ffmpeg -i money.mp4 -map 0:a:0 money_audio.mp4
  
 ffmpeg -framerate 30 -pattern_type glob -i '*.jpg' -c:v libx264 -r 30 -vf vflip,hflip out.mp4
 ====================================================================================
-part 6:
- 
- 
+# part 6:
 1.分离视频音频流
 		  ffmpeg -i input_file -vcodec copy -an output_file_video　　//分离视频流 
 		  ffmpeg -i input_file -acodec copy -vn output_file_audio　　//分离音频流 
@@ -1215,23 +1102,11 @@ ffmpeg -re -i rtmp://server/live/high_FMLE_stream -acodec copy -vcodec x264lib -
 		ffmpeg -re -i rtmp://server/live/high_FMLE_stream -c:a copy -c:v x264lib -s 640×360 -x264opts bitrate=500:profile=baseline:preset=slow rtmp://server/live/baseline_500k -c:a copy -c:v x264lib -s 480×272 -x264opts bitrate=300:profile=baseline:preset=slow rtmp://server/live/baseline_300k -c:a copy -c:v x264lib -s 320×200 -x264opts bitrate=150:profile=baseline:preset=slow rtmp://server/live/baseline_150k -c:a libfaac -vn -b:a 48k rtmp://server/live/audio_only_AAC_48k  
 ffmpeg -re -i rtmp://server/live/high_FMLE_stream -c:a copy -c:v x264lib -s 640×360 -x264opts bitrate=500:profile=baseline:preset=slow rtmp://server/live/baseline_500k -c:a copy -c:v x264lib -s 480×272 -x264opts bitrate=300:profile=baseline:preset=slow rtmp://server/live/baseline_300k -c:a copy -c:v x264lib -s 320×200 -x264opts bitrate=150:profile=baseline:preset=slow rtmp://server/live/baseline_150k -c:a libfaac -vn -b:a 48k rtmp://server/live/audio_only_AAC_48k
 8、将当前摄像头及音频通过DSSHOW采集，视频h264、音频faac压缩后发布
-[plain] view plain copy print?
-
-
-		ffmpeg -r 25 -f dshow -s 640×480 -i video=”video source name”:audio=”audio source name” -vcodec libx264 -b 600k -vpre slow -acodec libfaac -ab 128k -f flv rtmp://server/application/stream_name  
-ffmpeg -r 25 -f dshow -s 640×480 -i video=”video source name”:audio=”audio source name” -vcodec libx264 -b 600k -vpre slow -acodec libfaac -ab 128k -f flv rtmp://server/application/stream_name
+`ffmpeg -r 25 -f dshow -s 640×480 -i video=”video source name”:audio=”audio source name” -vcodec libx264 -b 600k -vpre slow -acodec libfaac -ab 128k -f flv rtmp://server/application/stream_name`
 9、将一个JPG图片经过h264压缩循环输出为mp4视频
-[plain] view plain copy print?
-
-
-		ffmpeg.exe -i INPUT.jpg -an -vcodec libx264 -coder 1 -flags +loop -cmp +chroma -subq 10 -qcomp 0.6 -qmin 10 -qmax 51 -qdiff 4 -flags2 +dct8x8 -trellis 2 -partitions +parti8x8+parti4x4 -crf 24 -threads 0 -r 25 -g 25 -y OUTPUT.mp4  
-ffmpeg.exe -i INPUT.jpg -an -vcodec libx264 -coder 1 -flags +loop -cmp +chroma -subq 10 -qcomp 0.6 -qmin 10 -qmax 51 -qdiff 4 -flags2 +dct8x8 -trellis 2 -partitions +parti8x8+parti4x4 -crf 24 -threads 0 -r 25 -g 25 -y OUTPUT.mp4
+`ffmpeg.exe -i INPUT.jpg -an -vcodec libx264 -coder 1 -flags +loop -cmp +chroma -subq 10 -qcomp 0.6 -qmin 10 -qmax 51 -qdiff 4 -flags2 +dct8x8 -trellis 2 -partitions +parti8x8+parti4x4 -crf 24 -threads 0 -r 25 -g 25 -y OUTPUT.mp4`
 10、将普通流视频改用h264压缩，音频不变，送至高清流服务(新版本FMS live=1)
-[plain] view plain copy print?
-
-
-		ffmpeg -i rtmp://server/live/originalStream -c:a copy -c:v libx264 -vpre slow -f flv “rtmp://server/live/h264Stream live=1〃<br style="box-sizing: border-box;" /><br style="box-sizing: border-box;" /><br style="box-sizing: border-box;" />  
-ffmpeg -i rtmp://server/live/originalStream -c:a copy -c:v libx264 -vpre slow -f flv “rtmp://server/live/h264Stream live=1〃<br style="box-sizing: border-box;" /><br style="box-sizing: border-box;" /><br style="box-sizing: border-box;" />
+`ffmpeg -i rtmp://server/live/originalStream -c:a copy -c:v libx264 -vpre slow -f flv “rtmp://server/live/h264Stream live=1〃<br style="box-sizing: border-box;" /><br style="box-sizing: border-box;" /><br style="box-sizing: border-box;" />`  
 ------------------------------------------------------------------------
 ----------------------------------------------------------------------------------------------------------
 ------------------------------------------------------------------------
@@ -1255,9 +1130,7 @@ ffmpeg -i capx.mp4 -t 10 -s 320x240 -pix_fmt rgb24 jidu1.gif
 http://blog.sina.com.cn/s/blog_40d73279010113c2.html
  
 ===========================================================================
-part 7:
- 
- 
+# part 7:
 FFMPEG以其强大的功能而在音视频领域著称，更重要的是它还是开源的！音视频格式转换、裁剪、拼接、提取字幕或某音轨等等，它都能胜任，可谓一把瑞士军刀，小巧但功能强大，是音视频研究的必备利器之一。
  
 示例
@@ -1747,9 +1620,7 @@ FFMPEG常用参数说明
 小结
 ffmpeg功能强大，参数配置众多，最好的方式查看它的命令行帮助文档，各个参数都有详细的说明，唯一的遗憾就是没有例子，对于初入媒体领域的人来说，门槛比较高。不明白的参数，可以多试试，再接合MediaInfo工具查看具体信息，通过VLC或者FFMPEG自带的 ffplay播放器播放，就容易理解了。
 ===========================================================================
-part 8:
- 
- 
+# part 8:
 格式转换 (将file.avi 转换成output.flv)
      ffmpeg -i  file.avi   output.flv
        -i 表示输入文件 
