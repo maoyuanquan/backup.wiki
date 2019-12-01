@@ -95,7 +95,7 @@ udp视频流的推送
 4、视频拼接
 裸码流的拼接，先拼接裸码流，再做容器的封装
 `ffmpeg -i "concat:test1.h264|test2.h264" -vcodec copy -f h264 out12.h264`
- 
+
 5、图像相关
 截取一张352x240尺寸大小的，格式为jpg的图片 
 `ffmpeg -i test.asf -y -f image2 -t 0.001 -s 352x240 a.jpg`
