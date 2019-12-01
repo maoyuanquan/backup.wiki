@@ -103,21 +103,18 @@ udp视频流的推送
 把视频的前30帧转换成一个Animated Gif 
 `ffmpeg -i test.asf -vframes 30 -y -f gif a.gif`
 
-截取指定时间的缩微图,-ss后跟的时间单位为秒 
+截取指定时间的缩微图,-ss后跟的时间单位为秒
 `ffmpeg -i test.avi -y -f image2 -ss 8 -t 0.001 -s 350x240 test.jpg`
- 
+
 6、音频处理
 转换wav到mp2格式
 `ffmpeg -i /tmp/a.wav -ab 64 /tmp/a.mp2 -ab 128 /tmp/b.mp2 -map 0:0 -map 0:0`
-（上面的命令行转换一个64Kbits 的a.wav到128kbits的a.mp2 ‘-map file:index’在输出流的顺序上定义了哪一路输入流是用于每一个输出流的。）
- 
+（上面的命令行转换一个64Kbits 的a.wav到128kbits的a.mp2 ‘-map file:index’在输出流的顺序上定义了哪一路输入流是用于每一个输出流的。)
+
 7、切割ts分片
 `ffmpeg -i input.mp4 -c:v libx264 -c:a aac -strict -2 -f hls -hls_list_size 6 -hls_time 5 output1.m3u8`
- 
-============================================================================
+
 # part 2:
- 
- 
 一、ffmpeg命令详解
 ffmpeg非常强大，轻松几条命令就可以完成你的工作。
 
@@ -387,7 +384,7 @@ ffmpeg参数设定解说 
 
 机器强劲的话，可以多开几个批处理文件，让它们并行处理。 
 E:\ffmpeg.exe -i I:\1.wmv -b 360 -r 25 -s 320x240 -hq -deinterlace -ab 56 -ar 22050 -ac 1 D:\2.flv 
-===========================================
+
 ffmpeg.exe -i F:\闪客之家\闪客之歌.mp3 -ab 56 -ar 22050 -b 500 -r 15 -s 320x240 f:\11.flv ffmpeg -i F:\01.wmv -ab 56 -ar 22050 -b 500 -r 15 -s 320x240 f:\test.flv 使用-ss参数 作用（time_off set the start time offset），可以从指定时间点开始转换任务。如:
 转换文件格式的同时抓缩微图：
 ffmpeg -i "test.avi" -y -f image2 -ss 8 -t 0.001 -s 350x240 'test.jpg'
@@ -432,7 +429,9 @@ ffmpeg -y -i test.mpeg -ac 1 -acodec amr_nb -ar 8000 -s 176x144 -b 128 -r 15 tes
 -muxvb 768（好像是给PSP机器识别的码率，一般选择384、512和768，我改成1500，PSP就说文件损坏了）
 "1.***"（输出文件名，也可以加路径改文件名）
 P.S. 版主机器强劲的话，可以多开几个批处理文件，让它们并行处理。 E:\ffmpeg.exe -i I:\1.wmv -b 360 -r 25 -s 320x240 -hq -deinterlace -ab 56 -ar 22050 -ac
-============================================================================
+
+
+
 # part 3:
 在cmd中先将目录切换到ffmpeg.exe对应的文件目录： cd D:\study\ffmpeg\ffmpeg-20160910-09317e3-win64-static\bin
 注意：-命令名；前面要加ffmpeg。eg: 查看版本信息：ffmpeg -version
@@ -864,7 +863,9 @@ input_file_id[:stream_specifier][,sync_file_id[:stream_specifier]] | [linklabel]
 ffmpeg -i test.mp3 -f s16le test.pcm
 		  <span style="color:#0000ff"> 
 		  </span> 
-================================================================================================
+
+
+
 # part 4:
 使用网络上的各种转码软件，比如爱剪辑，简直崩溃了！比如，它竟然强行把你要编辑的视频的前面，插入了他的广告！很不爽，决定用ffmpeg。 ffmpeg做IT media的都知道，很强大，只不多对windows用户比较麻烦，用命令行不方便。好吧，只能说，这篇文章估计只有小众朋友看的。呜呜
 废话不说，直接贴出来吧。 贴出来之前，先mark一下 ffmpeg的使用方式： ffmpeg [options] [[infile options] -i infile]... {[outfile options] outfile}...
@@ -976,8 +977,9 @@ level有13级，如下所示：
 ￼
 不多说，直接给出怎么用。（supposed你用libx265编码）
 ffmpeg -i input.mp4 -c:v libx265 -x265-params "profile=high:level=3.0" output.mp4
- 
-===================================================================================
+
+
+
 # part 5: 
 转flv
 ffmpeg -i F:\01.wmv -ab 56 -ar 22050 -b 500 -r 15 -s 320x240 f:\test.flv 
@@ -1053,9 +1055,7 @@ ffplay -f rawvideo -video_size 1920x1080 input.yuv
 ffmpeg –s w*h –pix_fmt yuv420p –i input.yuv –vcodec mpeg4 output.avi
 常用参数说明：
 主要参数： -i 设定输入流 -f 设定输出格式 -ss 开始时间 视频参数： -b 设定视频流量，默认为200Kbit/s -r 设定帧速率，默认为25 -s 设定画面的宽与高 -aspect 设定画面的比例 -vn 不处理视频 -vcodec 设定视频编解码器，未设定时则使用与输入流相同的编解码器 音频参数： -ar 设定采样率 -ac 设定声音的Channel数 -acodec 设定声音编解码器，未设定时则使用与输入流相同的编解码器 -an 不处理音频
-------------------------------------------------------------------------
-----------------------------------------------------------------------------------------------------------
-------------------------------------------------------------------------
+
 1、将文件当做直播送至live
 [plain] view plain copy print?
 
@@ -1107,9 +1107,7 @@ ffmpeg -re -i rtmp://server/live/high_FMLE_stream -c:a copy -c:v x264lib -s 640�
 `ffmpeg.exe -i INPUT.jpg -an -vcodec libx264 -coder 1 -flags +loop -cmp +chroma -subq 10 -qcomp 0.6 -qmin 10 -qmax 51 -qdiff 4 -flags2 +dct8x8 -trellis 2 -partitions +parti8x8+parti4x4 -crf 24 -threads 0 -r 25 -g 25 -y OUTPUT.mp4`
 10、将普通流视频改用h264压缩，音频不变，送至高清流服务(新版本FMS live=1)
 `ffmpeg -i rtmp://server/live/originalStream -c:a copy -c:v libx264 -vpre slow -f flv “rtmp://server/live/h264Stream live=1〃<br style="box-sizing: border-box;" /><br style="box-sizing: border-box;" /><br style="box-sizing: border-box;" />`  
-------------------------------------------------------------------------
-----------------------------------------------------------------------------------------------------------
-------------------------------------------------------------------------
+
  
 1.采集usb摄像头视频命令：
 ffmpeg -t 20 -f vfwcap -i 0 -r 8 -f mp4 cap1111.mp4
@@ -1128,8 +1126,9 @@ ffmpeg -i capx.mp4 -t 10 -s 320x240 -pix_fmt rgb24 jidu1.gif
  
 5.ffmpeg将图片转换为视频：
 http://blog.sina.com.cn/s/blog_40d73279010113c2.html
- 
-===========================================================================
+
+
+
 # part 7:
 FFMPEG以其强大的功能而在音视频领域著称，更重要的是它还是开源的！音视频格式转换、裁剪、拼接、提取字幕或某音轨等等，它都能胜任，可谓一把瑞士军刀，小巧但功能强大，是音视频研究的必备利器之一。
  
@@ -1619,7 +1618,9 @@ FFMPEG常用参数说明
  
 小结
 ffmpeg功能强大，参数配置众多，最好的方式查看它的命令行帮助文档，各个参数都有详细的说明，唯一的遗憾就是没有例子，对于初入媒体领域的人来说，门槛比较高。不明白的参数，可以多试试，再接合MediaInfo工具查看具体信息，通过VLC或者FFMPEG自带的 ffplay播放器播放，就容易理解了。
-===========================================================================
+
+
+
 # part 8:
 格式转换 (将file.avi 转换成output.flv)
      ffmpeg -i  file.avi   output.flv
@@ -1722,13 +1723,7 @@ Another thing you can change is the video frame rate (FPS). In the example above
 		    
 		   -r 指频率 
 		    
-		    
-		    
-		    
-		    
-		    
-		    
-		  =====================================================================下面是wiki 上给的几个例子 
+		    下面是wiki 上给的几个例子 
 参数
 FFmpeg可使用众多参数，参数内容会根据ffmpeg版本而有差异，使用前建议先参考参数及编解码器的叙述。此外，参数明细可用 ffmpeg -h 显示；编解码器名称等明细可用 ffmpeg -formats 显示。
 下列为较常使用的参数。
@@ -1781,13 +1776,15 @@ ffmpeg -i inputfile.vob -f mpeg -acodec mp2 -vcodec mpeg1video -s 352x240 -b 115
 		    
 		  ffmpeg -i inputfile_all.mpg -sameq outputfile.avi 
 		    
-		  ============================================================================= 
+		  
 		  http://ffmpeg.org/ffmpeg-doc.html 
 		    
 		  http://ubuntuforums.org/showthread.php?t=1392026 
 		  同时搞明白的一些问题在alsa 体系中声卡（也可能是麦克风，）叫hw:0,0 而在oss 体系中叫/dev/dsp (用词可能不太专业)  Linux在安装了声卡后，会有一些设备文件生成。采集数字样本的/dev/dsp文件，针对混音器的/dev/mixer文件，用于音序器的/dev/sequencer，/dev/audio文件一个基于兼容性考虑的声音设备文件。只要向dev/audio中输入wav文件就能发出声音。而对/dev/dsp文件读取就能得到WAV文件格式的声音文件。 
----------------------------------------------------------------------------------------------------------------------------------------------
-part 9:
+
+
+
+# part 9:
 mpegts 选项
 mpegts混合器选项有：
 		-mpegts_original_network_id number 设置original_network_id (默认0x0001). 在DVB是一个唯一的网络标识，它用于标识特殊的服务（通过Original_Network_ID和Transport_Stream_ID）
@@ -1826,8 +1823,9 @@ ffmpeg -i file.mpg -c copy \
 -metadata service_provider="Some provider" \
 -metadata service_name="Some Channel" \
 -y out.ts
------------------------------------------------------------------------------------------------------------------------------------------
-part 10: (转自 http://xdsnet.github.io/other-doc-cn-ffmpeg/index.html?name=ffmpeg-doc-cn-22)
+
+# part 10: 
+(转自 http://xdsnet.github.io/other-doc-cn-ffmpeg/index.html?name=ffmpeg-doc-cn-22)
 ffmpeg 命令行
 分类： Windows平台
 2014-12-16 22:15:25
@@ -1859,8 +1857,9 @@ ffprobe -show_format -show_programs d:\1.m2t
 ffprobe -show_entries program=program_num,pmt_pid,pcr_pid:stream=index,id,codec_type  -i d:\1.m2t  -hide_banner
 
 显法prorgram 和stream 中的部分字段。hide_banner不显示库包文件相关版本信息。
--------------------------------------------------------------------------------------------------------------------------------------
-part 11:
+
+
+# part 11:
 22 混合器（复用器）
 复用器是ffmpeg中负责写入多媒体流到文件中分区的可配置组件。
 默认编译时自动允许被支持的混合器。你可以使用--list-muxers作为参数运行编译配置脚本以了解当前支持的所有混合器。
