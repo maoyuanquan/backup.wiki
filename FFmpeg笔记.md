@@ -18,7 +18,9 @@ ffmpeg -i input.mp4 -i input.srt -c copy -c:s mov_text -tag:s:s:0 tx3g output.mp
 ;FFMETADATA1
 
 title=标题
+
 artist=艺术家
+
 description=描述
 genre=流派
 date=2019-11-14
