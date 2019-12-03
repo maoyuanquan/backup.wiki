@@ -1,11 +1,8 @@
 # >压缩视频<
-`ffmpeg -ss 00:20:00 -t 60 -i input -c:v hevc -s 1280x720 -aspect 1280x720 -r:v 25 -b:v 1000k -preset:v medium -tune:v psnr -profile:v main -level:v 3.1 -c:a aac -ac 2 -ar 44100 -b:a 64k /Users/john/Desktop/output.mp4`
+`ffmpeg -ss 00:20:00 -t 60 -i input -c:v hevc -s 1280x720 -aspect 1280:720 -r:v 25 -b:v 1000k -preset:v medium -tune:v psnr -profile:v main -level:v 3.1 -c:a aac -ac 2 -ar 44100 -b:a 64k -movflags +faststart output.mp4`
 
 # >合并视频<
-ffmpeg -f concat -i /Users/john/Downloads/待整理/合并视频/filelist.txt \
--c copy \
--movflags +faststart \
-/Users/john/Downloads/待整理/合并视频/output.mp4
+`ffmpeg -f concat -i filelist.txt -c copy -movflags +faststart output.mp4`
 
 
 # >导入元数据<
